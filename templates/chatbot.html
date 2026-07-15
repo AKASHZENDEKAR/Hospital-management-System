@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}AI Symptom Checker{% endblock %}
+{% block content %}
+<h2>AI Symptom Checker</h2>
+<p class="disclaimer">This tool gives general guidance only and is not a medical diagnosis. In an emergency, call your local emergency number immediately.</p>
+
+<div class="chat-box" id="chat-box"></div>
+
+<form id="chat-form" class="inline-form">
+  <input type="number" id="chat-patient-id" placeholder="Patient ID (optional)">
+  <input type="text" id="chat-message" placeholder="Describe your symptoms..." required>
+  <button type="submit" class="btn btn-accent">Ask</button>
+</form>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

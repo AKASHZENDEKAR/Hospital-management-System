@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ user.name }} 👋</h2>
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>{{ stats.patients }}</h3>
+    <p>Total Patients</p>
+  </div>
+  <div class="stat-card">
+    <h3>{{ stats.doctors }}</h3>
+    <p>Doctors on Staff</p>
+  </div>
+  <div class="stat-card">
+    <h3>{{ stats.appointments }}</h3>
+    <p>Scheduled Appointments</p>
+  </div>
+</div>
+
+<div class="quick-links">
+  <a href="{{ url_for('views.patients_page') }}" class="btn">Manage Patients</a>
+  <a href="{{ url_for('views.appointments_page') }}" class="btn">Manage Appointments</a>
+  <a href="{{ url_for('views.chatbot_page') }}" class="btn btn-accent">AI Symptom Checker</a>
+</div>
+{% endblock %}

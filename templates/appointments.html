@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<h2>Appointments</h2>
+
+<form id="appt-form" class="inline-form">
+  <input type="number" id="a-patient-id" placeholder="Patient ID" required>
+  <select id="a-doctor-id" required>
+    <option value="">Select Doctor</option>
+    {% for d in doctors %}
+    <option value="{{ d.id }}">{{ d.name }} ({{ d.specialization }})</option>
+    {% endfor %}
+  </select>
+  <input type="date" id="a-date" required>
+  <input type="time" id="a-time" required>
+  <input type="text" id="a-reason" placeholder="Reason">
+  <button type="submit" class="btn">Book</button>
+</form>
+
+<table class="data-table">
+  <thead>
+    <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody id="appts-body"></tbody>
+</table>
+
+<script src="{{ url_for('static', filename='js/appointments.js') }}"></script>
+{% endblock %}

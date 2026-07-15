@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<h2>Patients</h2>
+
+<form id="patient-form" class="inline-form">
+  <input type="text" id="p-name" placeholder="Name" required>
+  <input type="number" id="p-age" placeholder="Age">
+  <select id="p-gender">
+    <option value="">Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+  </select>
+  <input type="text" id="p-phone" placeholder="Phone">
+  <input type="text" id="p-address" placeholder="Address">
+  <button type="submit" class="btn">Add Patient</button>
+</form>
+
+<table class="data-table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Address</th><th>Actions</th></tr>
+  </thead>
+  <tbody id="patients-body"></tbody>
+</table>
+
+<script src="{{ url_for('static', filename='js/patients.js') }}"></script>
+{% endblock %}
